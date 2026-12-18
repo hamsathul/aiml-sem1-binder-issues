@@ -1,0 +1,51 @@
+name: Report a mistake
+description: Something in the binder is wrong, unclear or doesn't match what was taught.
+title: "[Subject] Topic: "
+labels: ["mistake"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping fix the notes. Issues are public: don't paste BITS slides, papers or answer keys (name them instead), and don't share personal details.
+  - type: input
+    id: topic
+    attributes:
+      label: Subject and topic
+      description: For example "ISM, Bayes' theorem" or "DNN mock paper, Q3(b)".
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link to the section
+      description: Optional. The Report link in the binder fills this in.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem is it?
+      options:
+        - A wrong number or answer
+        - A wrong formula
+        - An explanation that is unclear or misleading
+        - It doesn't match what was taught in my section
+        - A typo or something that displays badly
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong?
+      description: Quote the line or step if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: What should it say?
+      description: Optional, but it helps.
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Optional. A slide deck and page, a textbook section or a past paper. Name it, don't paste it.
